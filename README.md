@@ -82,18 +82,6 @@ Clone the repository, open `TellM.xcodeproj` in Xcode 16 or later, and press **R
 
 The next call of each listed type fails once, so **Try again** succeeds. Available failure points: `loadToday`, `emptyToday`, `loadMenu`, `lockIn`, `liveUpdates`, `sendMessage`, `midReply`, `saveMember`.
 
-## Constraints
-
-| Requirement | How |
-|---|---|
-| iOS 17+ | Deployment target 17.0, Swift 6 strict concurrency |
-| SwiftUI | Every screen is SwiftUI, using `@Observable`, `NavigationStack`, `#Preview` and async/await |
-| Mock data, no backend | `today.json` and `tomorrow.json`, served by `MockKitchenService` |
-| No third-party packages | Only Apple frameworks: SwiftUI, Foundation, Observation, Speech, AVFoundation |
-| Light and dark mode | Every colour token has light and dark values |
-| Dynamic Type | Text styles throughout; rows become columns at accessibility sizes; tested at AX sizes |
-| VoiceOver | Labels and hints on every control, grouped cards, decorative images hidden |
-
 ## Architecture: MVVM
 
 ```
@@ -112,39 +100,6 @@ TellM/
 - **The service is a protocol.** The mock is an `actor` that decodes JSON, adds realistic delay, streams chat replies with `AsyncThrowingStream`, and can fail once on demand. A real API client could replace it without touching a screen.
 - **`PlanStore`** is the one shared source for locked plans and the auto-approve setting. Home, the week strip, Done and Household always agree.
 - **Voice input** uses Apple's Speech framework behind a `SpeechTranscribing` protocol, so it can be swapped or mocked.
-
-## Error handling
-
-Every failure maps to one `AppError` with friendly copy, and every one can be recovered from:
-
-| Where | What the user sees |
-|---|---|
-| Loading today | Error card with Try again; the rest of Home still works |
-| Loading tomorrow's menu | The Home card shows "Couldn't get tomorrow's menu" + Try again |
-| Pull to refresh | Banner; the old content stays |
-| Empty day | "Nothing planned yet" in the Today card |
-| Sending a message | The bubble is marked failed: tap to retry |
-| M's reply cut off | Partial reply kept, "Lost you there" + Try again |
-| Message M doesn't understand | M asks you to rephrase, with examples |
-| Locking the menu | Inline banner, button becomes "Try again", choices are kept; double taps are blocked while saving |
-| Voice input | Speech or microphone access denied, or no recogniser: a line above the box says how to fix it, and typing still works |
-| Saving a member | The editor stays open with your changes and shows the error; Save tries again |
-| Live updates drop | "Live updates paused, your plan's still locked in" + Reconnect, which resumes where it stopped |
-
-**Demo:** launch with `-failNext loadMenu,lockIn` (any of the failure points) to make the next call of that type fail once, so retry works.
-
-## Accessibility
-
-- **Dynamic Type:** every font is a text style. `AdaptiveStack` turns rows into columns at accessibility sizes, and fixed sizes grow with `@ScaledMetric`. Capped at AX3.
-- **VoiceOver:** every control has a label and hint, cards read as one sentence, the selected swap option is marked as selected, and M's reply is announced once it's finished.
-- **Colour:** light and dark values for every token. Lavender always means *M / your turn*, and green means *done / safe*.
-- **Reduce Motion:** the typing dots and the mic pulse stay still.
-- **Haptics:** on selection, success and error.
-- **Progress:** "Step 1 of 2" and "Step 2 of 2" labels, so you always know where you are.
-
-## Visual design
-
-M's brand on top of the design language of my app [Mise](https://github.com/NOTsaptaswa/Mise): the wave logo, black-and-white ink, and M's lavender as the only accent. Dish names are serif and labels are rounded, which gives a warm, home-kitchen feel. Home has a soft lilac wash that fades into a frosted bar as you scroll, like Apple's Health app.
 
 ---
 
