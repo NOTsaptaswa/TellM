@@ -1,0 +1,438 @@
+{
+  "cook": {
+    "name": "Lakshmi",
+    "status": "cooking",
+    "detail": "In the kitchen since 6:40 pm"
+  },
+  "members": [
+    {
+      "id": "ananya",
+      "name": "Ananya",
+      "role": "Runs the kitchen",
+      "needs": []
+    },
+    {
+      "id": "rohan",
+      "name": "Rohan",
+      "role": "Husband",
+      "needs": [
+        "Less oil"
+      ]
+    },
+    {
+      "id": "riya",
+      "name": "Riya",
+      "role": "Daughter",
+      "needs": [
+        "No chilli",
+        "Tiffin by 7:30"
+      ]
+    },
+    {
+      "id": "dadi",
+      "name": "Dadi",
+      "role": "Grandmother",
+      "needs": [
+        "Low sugar",
+        "Soft rotis"
+      ]
+    }
+  ],
+  "week": [
+    {
+      "offset": 0,
+      "meals": [
+        {
+          "slot": "breakfast",
+          "time": "7:30 am",
+          "dishes": [
+            "Vegetable poha",
+            "Masala chai"
+          ],
+          "eaters": [
+            "ananya",
+            "rohan",
+            "riya",
+            "dadi"
+          ],
+          "note": "Riya's tiffin packed, no chilli",
+          "status": "served"
+        },
+        {
+          "slot": "lunch",
+          "time": "1:30 pm",
+          "dishes": [
+            "Lauki sabzi",
+            "Phulka",
+            "Curd"
+          ],
+          "eaters": [
+            "ananya",
+            "dadi"
+          ],
+          "note": "Rohan eats at office",
+          "status": "served"
+        },
+        {
+          "slot": "dinner",
+          "time": "8:00 pm",
+          "dishes": [
+            "Dal tadka",
+            "Jeera rice",
+            "Bhindi fry",
+            "Phulka"
+          ],
+          "eaters": [
+            "ananya",
+            "rohan",
+            "riya",
+            "dadi"
+          ],
+          "note": "Less oil in Rohan's bhindi",
+          "status": "cooking"
+        }
+      ]
+    },
+    {
+      "offset": 1,
+      "meals": [
+        {
+          "slot": "breakfast",
+          "time": "7:30 am",
+          "dishes": [
+            "Idli",
+            "Coconut chutney"
+          ],
+          "eaters": [
+            "ananya",
+            "rohan",
+            "riya",
+            "dadi"
+          ],
+          "note": null
+        },
+        {
+          "slot": "lunch",
+          "time": "1:30 pm",
+          "dishes": [
+            "Moong dal khichdi"
+          ],
+          "eaters": [
+            "ananya",
+            "dadi"
+          ],
+          "note": "Soft and low salt for Dadi"
+        },
+        {
+          "slot": "dinner",
+          "time": "8:00 pm",
+          "dishes": [
+            "Rajma",
+            "Chawal",
+            "Salad"
+          ],
+          "eaters": [
+            "ananya",
+            "rohan",
+            "riya",
+            "dadi"
+          ],
+          "note": null
+        }
+      ]
+    },
+    {
+      "offset": 2,
+      "meals": [
+        {
+          "slot": "breakfast",
+          "time": "7:30 am",
+          "dishes": [
+            "Besan chilla",
+            "Mint chutney"
+          ],
+          "eaters": [
+            "ananya",
+            "rohan",
+            "riya",
+            "dadi"
+          ],
+          "note": "Riya's chilla without chilli"
+        },
+        {
+          "slot": "lunch",
+          "time": "1:30 pm",
+          "dishes": [
+            "Aloo gobi",
+            "Phulka"
+          ],
+          "eaters": [
+            "ananya",
+            "dadi"
+          ],
+          "note": null
+        },
+        {
+          "slot": "dinner",
+          "time": "8:00 pm",
+          "dishes": [
+            "Paneer bhurji",
+            "Phulka"
+          ],
+          "eaters": [
+            "ananya",
+            "rohan",
+            "riya",
+            "dadi"
+          ],
+          "note": null
+        }
+      ]
+    },
+    {
+      "offset": 3,
+      "meals": [
+        {
+          "slot": "breakfast",
+          "time": "8:30 am",
+          "dishes": [
+            "Aloo paratha",
+            "Curd"
+          ],
+          "eaters": [
+            "ananya",
+            "rohan",
+            "riya",
+            "dadi"
+          ],
+          "note": "Weekend, a little later"
+        },
+        {
+          "slot": "lunch",
+          "time": "1:30 pm",
+          "dishes": [
+            "Chole",
+            "Jeera rice"
+          ],
+          "eaters": [
+            "ananya",
+            "rohan",
+            "riya",
+            "dadi"
+          ],
+          "note": null
+        },
+        {
+          "slot": "dinner",
+          "time": "8:00 pm",
+          "dishes": [
+            "Veg pulao",
+            "Raita"
+          ],
+          "eaters": [
+            "ananya",
+            "rohan",
+            "riya",
+            "dadi"
+          ],
+          "note": null
+        }
+      ]
+    },
+    {
+      "offset": 4,
+      "meals": [
+        {
+          "slot": "breakfast",
+          "time": "8:30 am",
+          "dishes": [
+            "Masala dosa",
+            "Sambar"
+          ],
+          "eaters": [
+            "ananya",
+            "rohan",
+            "riya",
+            "dadi"
+          ],
+          "note": null
+        },
+        {
+          "slot": "lunch",
+          "time": "1:30 pm",
+          "dishes": [
+            "Kadhi",
+            "Rice"
+          ],
+          "eaters": [
+            "ananya",
+            "rohan",
+            "riya",
+            "dadi"
+          ],
+          "note": "Low sugar dessert skipped for Dadi"
+        },
+        {
+          "slot": "dinner",
+          "time": "8:00 pm",
+          "dishes": [
+            "Mixed veg",
+            "Phulka"
+          ],
+          "eaters": [
+            "ananya",
+            "rohan",
+            "riya",
+            "dadi"
+          ],
+          "note": null
+        }
+      ]
+    },
+    {
+      "offset": 5,
+      "meals": [
+        {
+          "slot": "breakfast",
+          "time": "7:30 am",
+          "dishes": [
+            "Upma"
+          ],
+          "eaters": [
+            "ananya",
+            "rohan",
+            "riya",
+            "dadi"
+          ],
+          "note": null
+        },
+        {
+          "slot": "lunch",
+          "time": "1:30 pm",
+          "dishes": [
+            "Palak dal",
+            "Rice"
+          ],
+          "eaters": [
+            "ananya",
+            "dadi"
+          ],
+          "note": null
+        },
+        {
+          "slot": "dinner",
+          "time": "8:00 pm",
+          "dishes": [
+            "Khichdi",
+            "Papad"
+          ],
+          "eaters": [
+            "ananya",
+            "rohan",
+            "riya",
+            "dadi"
+          ],
+          "note": "Light dinner after the weekend"
+        }
+      ]
+    },
+    {
+      "offset": 6,
+      "meals": [
+        {
+          "slot": "breakfast",
+          "time": "7:30 am",
+          "dishes": [
+            "Oats chilla"
+          ],
+          "eaters": [
+            "ananya",
+            "rohan",
+            "riya",
+            "dadi"
+          ],
+          "note": null
+        },
+        {
+          "slot": "lunch",
+          "time": "1:30 pm",
+          "dishes": [
+            "Tinda sabzi",
+            "Phulka"
+          ],
+          "eaters": [
+            "ananya",
+            "dadi"
+          ],
+          "note": null
+        },
+        {
+          "slot": "dinner",
+          "time": "8:00 pm",
+          "dishes": [
+            "Masoor dal",
+            "Rice",
+            "Aloo jeera"
+          ],
+          "eaters": [
+            "ananya",
+            "rohan",
+            "riya",
+            "dadi"
+          ],
+          "note": null
+        }
+      ]
+    }
+  ],
+  "pantry": {
+    "reorderAt": "6 pm",
+    "items": [
+      {
+        "name": "Milk",
+        "level": 0.15,
+        "note": null
+      },
+      {
+        "name": "Curd",
+        "level": 0.1,
+        "note": null
+      },
+      {
+        "name": "Paneer",
+        "level": 0.2,
+        "note": null
+      },
+      {
+        "name": "Spinach",
+        "level": 0.6,
+        "note": "Use today"
+      },
+      {
+        "name": "Atta",
+        "level": 0.7,
+        "note": null
+      },
+      {
+        "name": "Tomatoes",
+        "level": 0.45,
+        "note": null
+      }
+    ]
+  },
+  "groceries": {
+    "arrives": "Tomorrow, 7 am",
+    "items": [
+      "Milk",
+      "Curd",
+      "Paneer",
+      "Tomatoes",
+      "Coriander",
+      "Bananas",
+      "Eggs",
+      "Bread"
+    ],
+    "total": 640,
+    "stage": 0
+  }
+}

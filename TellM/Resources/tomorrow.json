@@ -1,0 +1,50 @@
+{
+  "id": "menu-tomorrow",
+  "dayOffset": 1,
+  "autoApproveRule": "Approves weekday menus automatically",
+  "request": {
+    "memberID": "riya",
+    "memberName": "Riya",
+    "text": "Can we have pasta for dinner?",
+    "slot": "dinner",
+    "dish": { "name": "White sauce pasta", "note": "Mild, no chilli", "needs": "Pasta, cream" }
+  },
+  "meals": [
+    {
+      "slot": "breakfast",
+      "time": "7:30 am",
+      "dish": "Idli",
+      "sides": ["Coconut chutney", "Sambar"],
+      "eaters": ["ananya", "rohan", "riya", "dadi"],
+      "checks": ["Riya's tiffin packed by 7:30"],
+      "alternatives": [
+        { "name": "Vegetable poha", "note": "Quicker on a school day", "needs": null },
+        { "name": "Besan chilla", "note": "High protein", "needs": null }
+      ]
+    },
+    {
+      "slot": "lunch",
+      "time": "1:30 pm",
+      "dish": "Moong dal khichdi",
+      "sides": ["Curd", "Papad"],
+      "eaters": ["ananya", "dadi"],
+      "checks": ["Soft and low salt for Dadi"],
+      "alternatives": [
+        { "name": "Lauki sabzi, phulka", "note": "Light and low salt", "needs": null },
+        { "name": "Palak dal, rice", "note": "Soft for Dadi", "needs": "Spinach" }
+      ]
+    },
+    {
+      "slot": "dinner",
+      "time": "8:00 pm",
+      "dish": "Rajma chawal",
+      "sides": ["Salad"],
+      "eaters": ["ananya", "rohan", "riya", "dadi"],
+      "checks": ["No chilli for Riya", "Less oil for Rohan"],
+      "alternatives": [
+        { "name": "Chole, jeera rice", "note": "Mild, everyone's favourite", "needs": null },
+        { "name": "Paneer bhurji, phulka", "note": "Quick and light", "needs": "Paneer" }
+      ]
+    }
+  ]
+}
