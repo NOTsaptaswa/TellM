@@ -116,8 +116,6 @@ I used **Claude Code** (Anthropic) as a coding assistant. **The product, the flo
 **What AI helped with**
 - Writing code from my instructions: views, ViewModels and the mock service.
 - Filling in the mock JSON. I decided what it holds (the household and everyone's needs, the cook's status, the week's meals, the pantry, the grocery order, tomorrow's draft with Riya's request and the alternatives), and AI wrote it out in that shape.
-- Checking the code against the brief's constraints (iOS 17, light and dark mode, Dynamic Type, VoiceOver) and fixing what the checks found.
-- Tidying the wording of this README.
 
 **How I reviewed it**
 - I read the code it wrote, and I ran the app in the iOS Simulator myself and checked every flow by hand, including the error states (`-failNext loadMenu,lockIn`), in light and dark mode and at large text sizes.
