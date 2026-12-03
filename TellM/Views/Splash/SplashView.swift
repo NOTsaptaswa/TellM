@@ -4,6 +4,11 @@ import SwiftUI
 /// wave drawing itself in, M's line, and tellm.co. Home loads underneath, so
 /// the splash doubles as loading time.
 struct SplashView: View {
+    /// Shared with Home's header logo, so this logo can glide into it.
+    var logoNamespace: Namespace.ID? = nil
+    /// True during the hand-off: the wave flies to Home's header and turns
+    /// ink, while the lavender melts into Home's lilac wash.
+    var isHandingOff = false
     let onFinish: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -18,21 +23,28 @@ struct SplashView: View {
             LinearGradient(colors: [Theme.lavenderTop, Theme.lavenderBottom],
                            startPoint: .top, endPoint: .bottom)
                 .ignoresSafeArea()
+                .opacity(isHandingOff ? 0 : 1)
 
             VStack(spacing: 26) {
                 MLogoShape()
-                    .fill(.white)
-                    .frame(width: logoWidth, height: logoWidth / MLogoShape.aspectRatio)
+                    .fill(isHandingOff ? Theme.ink : .white)
                     // Reveal left to right, like the wave being drawn.
                     .mask(alignment: .leading) {
-                        Rectangle().frame(width: logoWidth * reveal)
+                        GeometryReader { geometry in
+                            Rectangle().frame(width: geometry.size.width * reveal)
+                        }
                     }
+                    // During the hand-off it takes the place and size of Home's logo.
+                    .matchedLogo(in: logoNamespace, isSource: false, isActive: isHandingOff)
+                    .frame(width: logoWidth, height: logoWidth / MLogoShape.aspectRatio)
 
                 Text("Your kitchen is our headache")
                     .font(.title2.weight(.medium))
                     .foregroundStyle(.white)
-                    .opacity(showsTagline ? 1 : 0)
+                    .opacity(showsTagline && !isHandingOff ? 1 : 0)
                     .offset(y: showsTagline ? 0 : 8)
+                    // Gone quickly, so it never sits over Home's cards.
+                    .animation(.easeOut(duration: 0.18), value: isHandingOff)
             }
 
             VStack {
@@ -40,7 +52,8 @@ struct SplashView: View {
                 Text("tellm.co")
                     .font(.headline.weight(.medium))
                     .foregroundStyle(.white.opacity(0.9))
-                    .opacity(showsTagline ? 1 : 0)
+                    .opacity(showsTagline && !isHandingOff ? 1 : 0)
+                    .animation(.easeOut(duration: 0.18), value: isHandingOff)
                     .padding(.bottom, 24)
             }
         }

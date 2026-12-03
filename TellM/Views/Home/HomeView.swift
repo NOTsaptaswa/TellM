@@ -19,10 +19,22 @@ struct HomeView: View {
     /// Space under the content for the floating Tell M button, which grows with text size.
     @ScaledMetric(relativeTo: .body) private var bottomRoom: CGFloat = 100
 
-    init(today: TodayViewModel, chat: TellMViewModel, menu: MenuReviewViewModel) {
+    /// Launch hand-off from the splash: the splash's logo glides into this
+    /// header's logo (shared `logoNamespace`), then the page rises in.
+    private let logoNamespace: Namespace.ID?
+    /// Hidden while the splash's logo is still flying here.
+    private let hidesLogo: Bool
+    /// False while the splash covers Home; flipping it rises the page in.
+    private let isRevealed: Bool
+
+    init(today: TodayViewModel, chat: TellMViewModel, menu: MenuReviewViewModel,
+         logoNamespace: Namespace.ID? = nil, hidesLogo: Bool = false, isRevealed: Bool = true) {
         _today = State(initialValue: today)
         _chat = State(initialValue: chat)
         _menu = State(initialValue: menu)
+        self.logoNamespace = logoNamespace
+        self.hidesLogo = hidesLogo
+        self.isRevealed = isRevealed
     }
 
     var body: some View {
@@ -52,6 +64,7 @@ struct HomeView: View {
             // Only on Home: the one place to start asking M for something.
             .overlay(alignment: .bottomTrailing) {
                 TellMButton { showsChat = true }
+                    .riseIn(isRevealed, order: 2)
                     .padding(.trailing, 20)
                     .padding(.bottom, 12)
             }
@@ -94,10 +107,14 @@ struct HomeView: View {
                 MLogoShape()
                     .fill(Theme.ink)
                     .frame(width: 52, height: 52 / MLogoShape.aspectRatio)
+                    // Where the splash's logo lands.
+                    .matchedLogo(in: logoNamespace, isSource: true)
+                    .opacity(hidesLogo ? 0 : 1)
                     .accessibilityLabel("M")
                 Spacer()
                 if let me = today.members.first {
                     ProfileButton(name: me.name) { path.append(.household) }
+                        .riseIn(isRevealed, order: 0)
                 }
             }
 
@@ -113,6 +130,7 @@ struct HomeView: View {
             }
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isHeader)
+            .riseIn(isRevealed, order: 0)
         }
         .padding(.horizontal, 20)
         .padding(.top, 4)
@@ -132,6 +150,7 @@ struct HomeView: View {
             }
             .redacted(reason: .placeholder)
             .padding(.horizontal, 20)
+            .riseIn(isRevealed, order: 1)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Loading your kitchen")
         case .failed(let error):
@@ -157,14 +176,17 @@ struct HomeView: View {
                 }
                 .padding(.horizontal, 20)
                 .animation(.snappy, value: menu.isLocked)
+                .riseIn(isRevealed, order: 1)
 
                 VStack(alignment: .leading, spacing: 12) {
                     HomeSectionTitle(text: "Kitchen")
                     KitchenTiles(pantry: snapshot.pantry, groceries: snapshot.groceries)
                 }
                 .padding(.horizontal, 20)
+                .riseIn(isRevealed, order: 2)
 
                 weekStrip(snapshot)
+                    .riseIn(isRevealed, order: 3)
 
             }
         }

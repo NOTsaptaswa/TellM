@@ -219,3 +219,39 @@ struct StepLabel: View {
         .accessibilityLabel("Step \(step) of \(total), \(title)")
     }
 }
+
+// MARK: - Launch hand-off
+
+/// Fades a block in while it rises a little, after a short delay set by its
+/// `order`, so Home arrives top to bottom. Without motion: a plain fade.
+private struct RiseIn: ViewModifier {
+    let isVisible: Bool
+    let order: Int
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(isVisible ? 1 : 0)
+            .offset(y: isVisible || reduceMotion ? 0 : 18)
+            .animation(.smooth(duration: 0.55).delay(isVisible ? 0.32 + Double(order) * 0.07 : 0),
+                       value: isVisible)
+    }
+}
+
+extension View {
+    func riseIn(_ isVisible: Bool, order: Int) -> some View {
+        modifier(RiseIn(isVisible: isVisible, order: order))
+    }
+
+    /// Ties M's logo across screens so it can glide from one place to another.
+    /// The `isSource` copy sets the position; the other one moves to it.
+    @ViewBuilder
+    func matchedLogo(in namespace: Namespace.ID?, isSource: Bool, isActive: Bool = true) -> some View {
+        if let namespace {
+            matchedGeometryEffect(id: isActive ? "mLogo" : "mLogo-idle", in: namespace,
+                                  properties: .frame, isSource: isSource)
+        } else {
+            self
+        }
+    }
+}
