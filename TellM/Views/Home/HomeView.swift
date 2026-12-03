@@ -172,7 +172,11 @@ struct HomeView: View {
                             showsMenu = true
                         }
                     }
-                    TodayCard(snapshot: snapshot)
+                    // Re-checked every minute, so the card moves from breakfast
+                    // to lunch to dinner as the day goes on.
+                    TimelineView(.everyMinute) { context in
+                        TodayCard(snapshot: snapshot.live(at: context.date))
+                    }
                 }
                 .padding(.horizontal, 20)
                 .animation(.snappy, value: menu.isLocked)

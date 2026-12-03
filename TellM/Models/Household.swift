@@ -72,6 +72,18 @@ struct DayMeal: Codable, Hashable, Identifiable, Sendable {
     let note: String?
 }
 
+extension DayMeal {
+    /// This meal's time ("7:30 am") on the given day.
+    func date(on day: Date, calendar: Calendar = .current) -> Date? {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "h:mm a"
+        guard let parsed = formatter.date(from: time) else { return nil }
+        let parts = calendar.dateComponents([.hour, .minute], from: parsed)
+        return calendar.date(bySettingHour: parts.hour ?? 0, minute: parts.minute ?? 0, second: 0, of: day)
+    }
+}
+
 /// The plan for one day. `offset` is days from today (0 = today).
 struct DayPlan: Codable, Hashable, Identifiable, Sendable {
     var id: Int { offset }
@@ -134,9 +146,39 @@ struct TodaySnapshot: Codable, Sendable {
     /// Today's meals, the first day of the week.
     var todayMeals: [DayMeal] { week.first?.meals ?? [] }
 
-    /// The meal happening now, or the next one coming up.
+    /// The meal happening now, else the next one coming up, else (late at
+    /// night, everything served) the last meal of the day.
     var currentMeal: DayMeal? {
-        todayMeals.first { $0.status == .cooking } ?? todayMeals.first { $0.status == .upcoming }
+        todayMeals.first { $0.status == .cooking }
+            ?? todayMeals.first { $0.status == .upcoming }
+            ?? todayMeals.last
+    }
+
+    /// How long before a meal the cook starts, and how long after its time
+    /// it still counts as being served.
+    static let cookingLead: TimeInterval = 60 * 60
+    static let servingTail: TimeInterval = 30 * 60
+
+    /// Today's meals with their status worked out from the clock, so the card
+    /// follows the day: breakfast cooks in the morning, lunch at midday,
+    /// dinner in the evening. The cook's status follows the meals.
+    func live(at now: Date = .now, calendar: Calendar = .current) -> TodaySnapshot {
+        guard let today = week.first else { return self }
+        let meals = today.meals.map { meal -> DayMeal in
+            guard let time = meal.date(on: now, calendar: calendar) else { return meal }
+            var meal = meal
+            meal.status = if now >= time.addingTimeInterval(Self.servingTail) { .served }
+                else if now >= time.addingTimeInterval(-Self.cookingLead) { .cooking }
+                else { .upcoming }
+            return meal
+        }
+        let cookStatus: CookStatus = if meals.contains(where: { $0.status == .cooking }) { .cooking }
+            else if meals.allSatisfy({ $0.status == .served }) { .done }
+            else { .onTheWay }
+        return TodaySnapshot(cook: Cook(name: cook.name, status: cookStatus, detail: cook.detail),
+                             members: members,
+                             week: [DayPlan(offset: today.offset, meals: meals)] + week.dropFirst(),
+                             pantry: pantry, groceries: groceries)
     }
 
     func withoutMeals() -> TodaySnapshot {

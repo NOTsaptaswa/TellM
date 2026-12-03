@@ -51,16 +51,24 @@ private struct HeroMeal: View {
     let cook: Cook
 
     private var isCooking: Bool { meal.status == .cooking && cook.status == .cooking }
+    /// Late at night: every meal is served.
+    private var isDoneForToday: Bool { meal.status == .served }
+
+    /// The status pill's words, also read by VoiceOver.
+    private var statusText: String {
+        if isCooking { return cook.headline }
+        return isDoneForToday ? "All done for today" : "Up next"
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            // Status first: the most important thing is that it's happening now.
+            // Status first: the most important thing is what's happening now.
             HStack(spacing: 8) {
                 if !isCooking {
-                    Image(systemName: "clock")
-                        .foregroundStyle(Theme.heroBottom)
+                    Image(systemName: isDoneForToday ? "checkmark.circle.fill" : "clock")
+                        .foregroundStyle(isDoneForToday ? Theme.live : Theme.heroBottom)
                 }
-                Text(isCooking ? cook.headline : "Up next")
+                Text(statusText)
                     .foregroundStyle(Theme.ink)
                 if isCooking {
                     Text("LIVE")
@@ -98,7 +106,7 @@ private struct HeroMeal: View {
         }
         .clipped()
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(isCooking ? "\(cook.headline), live. " : "Up next. ")\(meal.slot.label) at \(meal.time): \(meal.dishes.joined(separator: ", ")).")
+        .accessibilityLabel("\(statusText)\(isCooking ? ", live" : ""). \(meal.slot.label) at \(meal.time): \(meal.dishes.joined(separator: ", ")).")
     }
 }
 
