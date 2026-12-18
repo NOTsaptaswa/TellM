@@ -82,19 +82,31 @@ Clone the repository, open `TellM.xcodeproj` in Xcode 16 or later, and press **R
 
 The next call of each listed type fails once, so **Try again** succeeds. Available failure points: `loadToday`, `emptyToday`, `loadMenu`, `lockIn`, `liveUpdates`, `sendMessage`, `midReply`, `saveMember`.
 
-## Architecture: MVVM
+## Architecture: feature-based MVVM
+
+Each feature owns its Models, ViewModels and Views. Shared building blocks live in `Core`, and services sit outside the features behind protocols.
 
 ```
 TellM/
-├── App/           Entry point, dependency container (AppEnvironment), shared PlanStore
-├── Models/        Codable structs: TodaySnapshot, MenuDraft, Confirmation, AppError…
-├── Services/      KitchenServicing protocol, MockKitchenService (actor), SpeechTranscriber
-├── ViewModels/    @Observable @MainActor: Today, MenuReview, Tracker, TellM, MemberEditor
-├── Views/         Splash, Home, Menu (Review + Swap), Plan (Done), Chat, Components
-├── DesignSystem/  M colours (light + dark), type, the M logo as a SwiftUI Shape
-└── Resources/     today.json, tomorrow.json
+├── App/                     TellMApp + LaunchView (splash hand-off), AppEnvironment (dependency container)
+├── Core/
+│   ├── Components/          Buttons, cards, pills, ErrorBanner, TypingIndicator
+│   ├── Models/              Shared models: TodaySnapshot (household, meals, pantry…), AppError
+│   └── Theme/               M colours (light + dark), type, the M logo as a SwiftUI Shape
+├── Features/
+│   ├── Splash/              Views
+│   ├── Home/                ViewModels (TodayViewModel) · Views (Home, cards, Day)
+│   ├── MenuReview/          Models (MenuDraft) · ViewModels · Views (Review + Swap)
+│   ├── Plan/                Models (Confirmation) · Stores (PlanStore) · ViewModels (Tracker) · Views (Done)
+│   ├── Household/           ViewModels (MemberEditor) · Views (Household, member editor)
+│   └── TellM/               Models (ChatMessage) · ViewModels · Views (chat + voice)
+├── Services/
+│   ├── Kitchen/             KitchenServicing protocol, MockKitchenService (actor)
+│   └── Speech/              SpeechTranscribing protocol, SpeechTranscriber (actor)
+└── Resources/               today.json, tomorrow.json
 ```
 
+- **Features** keep everything for one part of the app together, so a feature can be changed or removed without touching the others.
 - **Views** render state and forward what the user does. They hold no business logic.
 - **ViewModels** keep each screen's state as explicit enums (`idle / loading / loaded / failed`, `editing / locking / failed / locked`), so impossible states can't happen.
 - **The service is a protocol.** The mock is an `actor` that decodes JSON, adds realistic delay, streams chat replies with `AsyncThrowingStream`, and can fail once on demand. A real API client could replace it without touching a screen.
